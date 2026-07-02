@@ -1,0 +1,16 @@
+[Unit]
+Description=gunicorn daemon for Assignment-CoreBTR
+After=network.target
+
+[Service]
+User=ubuntu
+Group=www-data
+WorkingDirectory=/home/ubuntu/Assignment-CoreBTR/backend
+EnvironmentFile=/home/ubuntu/Assignment-CoreBTR/backend/.env
+ExecStart=/home/ubuntu/Assignment-CoreBTR/backend/venv/bin/gunicorn \
+    --workers 3 \
+    --bind unix:/home/ubuntu/Assignment-CoreBTR/backend/gunicorn.sock \
+    config.wsgi:application
+
+[Install]
+WantedBy=multi-user.target
